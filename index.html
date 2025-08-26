@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+	
+	<header>
+  <div class="container" style="background:transparent;box-shadow:none">
+    <h1>ร้านทำป้าย — ระบบบัญชี + สต็อก </h1>
+	 
+    <div class="h1">บันทึก ซื้อเข้า / ใช้ไป / ขาย • สรุปคงเหลือ • รายได้-ต้นทุน-กำไร • ส่งขึ้น Google Sheets</div>
+  </div>
+</header>
+	
+	
+	
+	<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ร้านทำป้าย — บัญชี + สต็อก (Local HTML)</title>
+	<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#CFE1FF; --card:#EDF1F7; --muted:#F78A00; --line:#eef1f6; --brand:#2563eb; --brand2:#0ea5e9;
+    }
+    *{box-sizing:border-box}
+    body{font-family:kanit,"kanit",Roboto,"kanit",kanit;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#FF4929,#F77320);   border-radius: 25px;font-family: 'Kanit', sans-serif;color:#fff;padding:18px}
+    .container{max-width:1100px;margin:16px auto;padding:18px;background:var(--card);border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,.06)}
+    .grid{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}
+    h1{margin:0;font-size:20px}
+    .muted{color:var(--muted);font-size:13px}
+    .card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+    label{display:block;margin-top:8px;font-size:13px}
+    input,select,textarea{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6e9ef}
+    .row{display:flex;gap:8px}
+    .row>*{flex:1}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:left}
+    th.right,td.right{text-align:right}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid #e6e9ef;background:#fff;cursor:pointer}
+    .btn-primary{background:var(--brand);font-family:kanit;color:#fff;border:none;border-top-left-radius: 30}
+    .btn-ghost{background:transparent}
+    .kpi{display:flex;gap:12px;flex-wrap:wrap}
+    .k{padding:10px 12px;border-radius:10px;background:#f8fafc;min-width:140px}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #e6e9ef}
+    footer{text-align:center;margin-top:14px;color:var(--muted);font-size:12px}
+    .warn{color:#c2410c}
+    .ok{color:#059669}
+    .tabs{display:flex;gap:6px;margin-top:8px}
+    .tab{padding:6px 10px;border-radius:999px;border:1px solid #e6e9ef;cursor:pointer}
+    .tab.active{background:#F3EFEC;border-color:#bae6fd}
+    .small{font-size:12px}
+    .sticky-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.font-family: 'Kanit', sans-serif;
+    @media(max-width:980px){ .grid{grid-template-columns:1fr} .split{grid-template-columns:1fr} }
+	  
+	  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #E9E5DE 0%, #E1BAAA 100%);
+    min-height: 100vh;
+    color: #2d3748;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+  }
+
+  .tabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .tab {
+    flex: 1;
+    padding: 15px 20px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2D1515;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #2d3748;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #FFA200, #C30000);    border-radius: 30px; padding: 24px 24px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #48bb78, #38a169);
+    color: white;
+    box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #f56565, #e53e3e);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 101, 101, 0.4);
+  }
+
+  .btn-print {
+    background: linear-gradient(135deg, #ed8936, #dd6b20);
+    color: white;
+    box-shadow: 0 4px 15px rgba(237, 137, 54, 0.4);
+    font-size: 1.1rem;
+    padding: 15px 30px;
+  }
+
+  .item-summary {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+  }
+
+  .item-summary h4 {
+    color: #4a5568;
+    margin-bottom: 8px;
+  }
+
+  .item-summary .details {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 8px;
+  }
+
+  .item-summary .price {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1.1rem;
+  }
+
+  .total-section {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  .total-row.grand {
+    border-top: 2px solid #667eea;
+    padding-top: 15px;
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: #667eea;
+  }
+
+  .qr-placeholder {
+    width: 120px;
+    height: 120px;
+    border: 2px dashed #cbd5e0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a0aec0;
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .mode-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    transition: all 0.2s ease;
+  }
+
+  .mode-card.active {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 15px;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+    }
+    
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    body {
+      background: white;
+      color: black;
+    }
+    
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>
+	
+  </style>
+</head>
+<body>
+	
+	
+	
+	
+	
+	
+	
+	<head>
+  <meta charset="UTF-8">
+  <title>Stock Accounting App</title>
+		
+  <style>
+    body { font-family: 'Kanit', sans-serif; margin: 20px; }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; margin-bottom: 4px; font-weight: bold; }
+    .form-input, .form-select { width: 100%; padding: 6px; }
+	  .font-family: 'Kanit', sans-serif
+  </style>
+</head>
+<body>
+  <h2>บันทึกซื้อเข้าสต็อก</h2><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <div class="form-group">
+    <label for="date" class="form-label">วันที่</label>
+    <input type="date" id="date" class="form-input">
+  </div>
+
+  <div class="form-group">
+    <label for="productGroup" class="form-label">กลุ่มสินค้า</label>
+    <select id="productGroup" class="form-select">
+        <option value="">-- เลือกกลุ่มสินค้า --</option>
+		
+		<option value="ไวนีล 320แกรม หน้า1.10">ไวนี320แกรม หน้า1.10</option>
+	     <option value="ไวนีล320แกรม หน้า 132">ไวนีล320แกรม หน้า132</option>
+	  <option value="ไวนีล 320แกรม หน้า1.52">ไวนี320แกรม หน้า1.52</option>
+	     <option value="ไวนีล320แกรม หน้า 1.60">ไวนีล320แกรม หน้า1.60</option>
+	  
+	  <option value="ไวนีล 410แกรม หน้า1.10">ไวนี410แกรม หน้า1.10</option>
+	     <option value="ไวนีล 410แกรม หน้า 132">ไวนีล410แกรม หน้า132</option>
+	  <option value="ไวนีล 410แกรม หน้า1.10">ไวนี410แกรม หน้า1.52</option>
+	     <option value="ไวนีล 410แกรม หน้า 132">ไวนีล410แกรม หน้า1.60</option>
+	  
+	  <option value="ไวนีล 460แกรม หน้า1.10">ไวนี460แกรม หน้า1.10</option>
+	     <option value="ไวนีล 460แกรม หน้า 132">ไวนีล460แกรม หน้า132</option>
+	  <option value="ไวนีล 460แกรม หน้า1.10">ไวนี460แกรม หน้า1.52</option>
+	     <option value="ไวนีล 460แกรม หน้า 132">ไวนีล460แกรม หน้า1.60</option>
+	  
+	  
+	  <option value="ไวนีลโปร่งแสง 132">ไวนีลโปร่งแสง 132</option>
+	   
+      <option value="stickerขาว SEVEN JET 1.27">stickerขาว SEVEN JET1.27</option> 
+      <option value="stickerขาว Puma 1.27">stickerขาว Puma 1.27</option>
+      <option value="stickerขาว 112">stickerขาว 112</option>
+      <option value="stickerขาว 162">stickerขาว 162</option>
+	    <option value="stickerใส 127">stickerใส 127</option>
+	    <option value="stickerตู้ไฟ 152">stickerตู้ไฟ 152</option>
+	     <option value="sticker C2">sticker C2</option>
+	     <option value="Photo 92">Photo 92</option>
+	    <option value="PPหนา หลังเทา 127 ">PPหนา หลังเทา 127</option>
+	  	  <option value="PPหนา 127">PPหนา 127</option>
+	  <option value="PPบาง 127">PPบาง 127</option>
+	   <option value="แคนวาสเงา 92">แคนวาสเงา 92</option>
+	   <option value="แคนวาสด้าน 92">แคนวาสด้าน 92</option>
+	<option value="ผ้าไอที 92">ผ้าไอที 92</option>
+	  
+	  <option value="พลาสวูด 3 มิล">พลาสวูด 3มิล</option>
+	   <option value="พลาสวูด 3 มิล พระอาทิตย์">พลาสวูด 3มิล พระอาทิตย์</option>
+	   <option value="พลาสวูด 5 มิล">พลาสวูด 5มิล</option>
+	   <option value="พลาสวูด 5 มิล พระอาทิตย์">พลาสวูด 5มิล พระอาทิตย์</option>
+	   <option value="พลาสวูด 10 มิล">พลาสวูด 10มิล</option>
+	   <option value="พลาสวูด 10 มิล พระอาทิตย์">พลาสวูด 10มิลพระอาทิตย์</option>
+	  
+	  <option value="อคริลิคใส 3 มิล">อคริลิคใส 3 มิล 1500 </option>
+	  <option value="อคริลิคใส 5 มิล">อคริลิคใส 5 มิล 2300 </option>
+	  <option value="อคริลิคใส 10 มิล">อคริลิคใส 5 มิล 3800 </option>
+	  
+	    <option value="อคริลิคขาว 3 มิล">อคริลิคใส 3 มิล 1500 </option>
+	  <option value="อคริลิคขาว 5 มิล">อคริลิคใส 5 มิล 2300 </option>
+	  <option value="อคริลิคขาว 10 มิล">อคริลิคใส 5 มิล 3800 </option>
+	  
+	   <option value="พลาสวูด 3 มิล พระอาทิตย์">พลาสวูด 3 มิล พระอาทิตย์</option>
+	   <option value="พลาสวูด 5 มิล">พลาสวูด 5มิล</option>
+	   <option value="พลาสวูด 5 มิล พระอาทิตย์">พลาสวูด 5 มิล พระอาทิตย์</option>
+	   <option value="พลาสวูด 10 มิล">พลาสวูด 10มิล</option>
+	   <option value="พลาสวูด 10 มิล พระอาทิตย์">พลาสวูด 10 มิล พระอาทิตย์</option>
+	  
+	    <option value="Akkarin สติกเกอร์ขาวด้าน">Akkarin สติกเกอร์ขาวด้าน 1350</option>
+	   <option value="Akkarin สติกเกอร์ขาวเงา">Akkarin สติกเกอร์ขาวเงา1350</option>
+		 <option value="Akkarin ใส">Akkarin ใส</option>
+	  
+	     <option value="Akkarin Ronda Stikcerฝ้า">Akkarin Stikcerฝ้า 1500</option>
+	    <option value="Akkarin Ronda Stikcerมุกขาว">Ronda Stikcerมุกขาว 1600</option>
+	     <option value="Akkarin Ronda Stikcerเงิน">Ronda Stikcerเงิน 1600</option>
+	     <option value="Akkarin Ronda Stikcerทอง">Ronda Stikcerทอง 1600</option>
+	  <option value="Akkarin Ronda Stikcerโครเมี่ยม">Ronda Stikcerโครเมี่ยม 1600</option>
+		   
+	   <option value="Akkarin Ekon ขาวด้าน 200 g">Ekon ขาวด้าน 200g 2500</option>
+	   <option value="Akkarin Ekon ขาวด้าน 250 g">Ekon ขาวด้าน 250g 3000</option>
+	   <option value="Akkarin Ekon ขาวเงา 200 g">Ekon ขาวเงา 200g 3000</option>
+	   <option value="Akkarin Ekon ขาวเงา 250 g">Ekon ขาวเงา 250g 500</option>
+ <option value="Akkarin Ekon ฝ้าขุ่น 250 g">Akkarin Ekon ฝ้าขุ่น 250g 3000</option>
+	  	    <option value="Akkarin Ekon ใส250g">Ekonใส 250g 2000</option>
+	  
+	   <option value="Akkarin Ruvido snow prism 300 g">Akkarin Ruvido snow prism 300 g</option>
+	   
+	  <option value="Akkarin Ruvido Vanilla wood 300 g">Akkarin Ruvido sno
+    </select>
+  </div>
+
+  
+  <div class="form-group">
+    <label for="sku" class="form-label">รหัสสินค้า (SKU)</label>
+    <input type="text" id="sku" class="form-input" readonly>
+  </div>
+
+  <div class="form-group">
+    <label for="supplier" class="form-label">แหล่งซื้อ</label>
+    <select id="supplier" class="form-select">
+        <option value="">-- เลือกแหล่งซื้อ --</option>
+     
+  
+	     <option value="Akkarin">Akkarin</option>
+      <option value="stop image">stop image</option>
+      <option value="ร้านพี่โก้">ร้านพี่โก้</option>
+      <option value="พัฒนึกษา">พัฒนศึกษา</option>
+      <option value="CNC Bro">CNC bro</option>
+	    <option value="soft image">sofe image</option>
+	    <option value="EZ paper">EZ paper</option>
+	     <option value="นิจิน">นิจิน</option>
+	     <option value="โฮมโปร">โฮมโปร</option>
+	    <option value="สงวน">สงวน</option>
+	  	  <option value="ค่าแรงช่าง">ค่าแรงช่าง</option>
+  </select>
+</div>
+
+  <div class="form-group">
+    <label for="qty" class="form-label">จำนวน</label>
+    <input type="number" id="qty" class="form-input" min="1">
+  </div>
+
+  <div class="form-group">
+    <label for="unitPrice" class="form-label">ราคาต่อหน่วย</label>
+    <input type="number" id="unitPrice" class="form-input" min="0" step="0.01">
+  </div>
+
+  <div class="form-group">
+    <label for="total" class="form-label">มูลค่ารวม</label>
+    <input type="text" id="total" class="form-input" readonly>
+  </div>
+
+  <button  class ="btn-primary">บันทึก</button>
+
+  <h3>รายการซื้อเข้า</h3>
+  <table border="1" cellpadding="6" cellspacing="0" id="transactionTable">
+    <thead>
+      <tr>
+        <th>วันที่</th>
+        <th>กลุ่มสินค้า</th>
+        <th>สินค้า</th>
+        <th>SKU</th>
+        <th>แหล่งซื้อ</th>
+        <th>จำนวน</th>
+        <th>ราคาต่อหน่วย</th>
+        <th>มูลค่ารวม</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+<script>
+// ---------------------------
+// productData (จากไฟล์ออเดอร์งาน.html)
+// ---------------------------
+const productGroup= {
+  "วัสดุหลัก": {
+   
+    "ฟิวเจอร์บอร์ด5มิล แพ็ค10": { sku: "fu5m-PACK", price: 150 },
+	    "ฟิวเจอร์บอร์ด4มิล แพ็ค10": { sku: "fu4m-PACK", price: 150 },
+	    "ฟิวเจอร์บอร์ด5มิล แผ่น": { sku: "fu5m-sheet", price: 150 },
+        "ฟิวเจอร์บอร์ด4มิล แผ่น": { sku: "fu4m-sheet", price: 150 },
+	  
+	 "ไวนีล 320แกรม หน้า1.10": { sku: "VN320-110", price: 100 },
+	    "ไวนีล320แกรม หน้า 132": { sku: "VN320-132", price: 100 },
+	  "ไวนีล 320แกรม หน้า1.52": { sku: "VN320-152", price: 100 },
+"ไวนีล320แกรม หน้า 1.60": { sku: "VN320-160", price: 100 },
+	  
+	  "ไวนีล 410แกรม หน้า1.10": { sku: "VN410-110", price: 100 },
+	   "ไวนีล 410แกรม หน้า 132": { sku: "VN410-132", price: 100 },
+"ไวนีล 410แกรม หน้า1.52": { sku: "VN410-152", price: 100 },
+	   "ไวนีล 410แกรม หน้า 160": { sku: "VN410-160", price: 100 },
+	  
+"ไวนีล 460แกรม หน้า1.10": { sku: "VN460-110", price: 100 },
+	  "ไวนีล 460แกรม หน้า 132": { sku: "VN460-132", price: 100 },
+"ไวนีล 460แกรม หน้า1.52": { sku: "VN460-152", price: 100 },
+"ไวนีล 460แกรม หน้า 1.60": { sku: "VN460-160", price: 100 },
+	  
+	  
+	  "ไวนีลโปร่งแสง 132": { sku: "vnLIT132", price: 150 },
+	   
+"stickerขาว SEVEN JET 1.27": { sku: "7jet127", price: 150 },
+"stickerขาว Puma 1.27": { sku: "Puma127", price: 150 },
+"stickerขาว 112": { sku: "W112", price: 150 },
+"stickerขาว 162": { sku: "W162", price: 150 },
+"stickerใส 127": { sku: "C127", price: 150 },
+"stickerตู้ไฟ 152": { sku: "LIT", price: 150 },
+"sticker C2": { sku: "C2", price: 150 },
+"Photo 92": { sku: "Photo92", price: 150 },
+"PPหนา หลังเทา 127 ": { sku: "PP127grey", price: 150 },
+"PPหนา 127": { sku: "PP127หนา", price: 150 },
+"PPบาง 127": { sku: "PP127", price: 150 },
+"แคนวาสเงา 92": { sku: "canvG", price: 150 },
+"แคนวาสด้าน 92": { sku: "canvM", price: 150 },
+"ผ้าไอที 92": { sku: "IT", price: 150 },
+	  
+
+"อคริลิคใส 3 มิล": { sku: "AC3c", price: 150 },
+"อคริลิคใส 5 มิล": { sku: "AC5c", price: 150 },
+"อคริลิคใส 10 มิล": { sku: "AC10c", price: 150 },
+	  
+"อคริลิคขาว 3 มิล": { sku: "AC3", price: 150 },
+"อคริลิคขาว 5 มิล": { sku: "AC5", price: 150 },
+"อคริลิคขาว 10 มิล": { sku: "AC10", price: 150 },
+	  
+"พลาสวูด 3 มิล พระอาทิตย์": { sku: "PW3", price: 150 },
+"พลาสวูด 5 มิล": { sku: "PW5", price: 150 },
+"พลาสวูด 5 มิล พระอาทิตย์": { sku: "PW5sun", price: 150 },
+"พลาสวูด 10 มิล": { sku: "PW10", price: 150 },
+"พลาสวูด 10 มิล พระอาทิตย์": { sku: "PW10sun", price: 150 },
+	  
+"Akkarin สติกเกอร์ขาวด้าน": { sku: "MAT", price: 150 },
+"Akkarin สติกเกอร์ขาวเงา": { sku: "GLOSS", price: 150 },
+"Akkarin ใส": { sku: "CLEAR", price: 150 },
+	  
+"Akkarin Ronda Stikcerฝ้า": { sku: "Rondaฝ้า", price: 150 },
+"Akkarin Ronda Stikcerมุกขาว": { sku: "Rondaมุกขาว", price: 150 },
+"Akkarin Ronda Stikcerเงิน": { sku: "Rondaเงิน", price: 150 },
+"Akkarin Ronda Stikcerทอง": { sku: "Rondaทอง", price: 150 },
+"Akkarin Ronda Stikcerโครเมี่ยม": { sku: "Rondaฝ้โครเมี่ยม", price: 150 },
+		   
+"Akkarin Ekon ขาวด้าน 200 g": { sku: "EkonMW2", price: 150 },
+"Akkarin Ekon ขาวด้าน 250 g": { sku: "EkonMW25", price: 150 },
+"Akkarin Ekon ขาวเงา 200 g": { sku: "EkonGW2", price: 150 },
+"Akkarin Ekon ขาวเงา 250 g": { sku: "EkonG25W", price: 150 },
+"Akkarin Ekon ฝ้าขุ่น 250 g": { sku: "EkonF", price: 150 },
+"Akkarin Ekon ใส250g": { sku: "EkonC", price: 150 },
+	  
+"Akkarin Ruvido snow prism 300 g": { sku: "Ruvido snowprism", price: 150 },
+	   
+"Akkarin Ruvido Vanilla wood 300 g": { sku: "RuvidoVanillawood", price: 150 },
+	  
+	  
+  },
+  "อุปกรณ์เสริม": {
+    "น็อต": { sku: "screw", price: 5 },
+    "หมุดเมนู": { sku: "stud", price: 300 },
+	  "กาว3Mjelly": { sku: "3Mj", price: 300 },
+	  "โครงเหล็ก": { sku: "steel", price: 300 },
+	  "ฐานตั้งป้ายธJ-flag": { sku: "J",, price: 300 },
+	   "ฐานStandeeเหล็ก": { sku: "STเหล็ก",, price: 300 },
+	     "ฐานStandeeฟิว": { sku: "STฟิวแพ็ค10",, price: 80 },
+	     "ฐานDoor": { sku: "dspDoor60*160",, price: 650 },
+	   "ฐานDoor": { sku: "dspDoor80*180",, price: 680 },
+	   "ฐานX": { sku: "dspDoor60*180",, price: 300 },
+	   "ฐานX": { sku: "dspDoor80*200",, price: 300 },
+	   "ฐานRoll": { sku: "dspDoor60*160",, price: 300 },
+	   "ฐานRoll": { sku: "dspDoor80*200",, price: 300 },
+	  
+	  
+  },
+  "งานพิมพ์": {
+    "พิมพ์ Inkjet": { sku: "PRT-001", price:60 },
+    "พิมพ์ Digital": { sku: "PRT-002", price: 5 },
+	   "หมึกฟ้า": { sku: "ink C",, price:1590},
+	  "หมึกแดง": { sku: "ink M",, price:1590},
+	  "หมึกเหลือง": { sku: "ink Y",, price:1590},
+	  "หมึกดำ": { sku: "ink K",, price:1590},
+	  },
+  "ขนส่ง": {
+    "ขนส่ง": { sku: "ขนส่งAkkarin", price:100 },
+    "ขนส่ง": { sku: "ขนส่งขาป้าย", price:500 },
+	   "ขนส่งอื่นๆ": { sku: "ขนส่งอื่นๆ", price:100 },
+  }
+  
+	
+	
+};
+
+// ---------------------------
+// จัดการ dropdown
+// ---------------------------
+
+
+const skuInput = document.getElementById('sku');
+const qtyInput = document.getElementById('qty');
+const unitPriceInput = document.getElementById('unitPrice');
+const totalInput = document.getElementById('total');
+
+function populateGroups() {
+  groupSelect.innerHTML = '<option value="">-- เลือกกลุ่มสินค้า --</option>';
+  for (const group in productData) {
+    const opt = document.createElement('option');
+    opt.value = group;
+    opt.textContent = group;
+    groupSelect.appendChild(opt);
+  }
+}
+
+
+
+function updateSKU() {
+  const group = groupSelect.value;
+  const category = categorySelect.value;
+  if (group && category && productData[group][category]) {
+    skuInput.value = productData[group][category].sku || '';
+    if (!unitPriceInput.value) {
+      unitPriceInput.value = productData[group][category].price || 0;
+    }
+  } else {
+    skuInput.value = '';
+  }
+}
+
+function updateTotal() {
+  const qty = parseFloat(qtyInput.value) || 0;
+  const price = parseFloat(unitPriceInput.value) || 0;
+  totalInput.value = (qty * price).toFixed(2);
+}
+
+groupSelect.addEventListener('change', updateCategories);
+categorySelect.addEventListener('change', updateSKU);
+qtyInput.addEventListener('input', updateTotal);
+unitPriceInput.addEventListener('input', updateTotal);
+
+populateGroups();
+
+// ---------------------------
+// บันทึกรายการ
+// ---------------------------
+function saveTransaction() {
+  const date = document.getElementById('date').value;
+  const group = groupSelect.value;
+ 
+  const sku = skuInput.value;
+  const supplier = document.getElementById('supplier').value;
+  const qty = qtyInput.value;
+  const unitPrice = unitPriceInput.value;
+  const total = totalInput.value;
+
+  if (!date || !group || !category || !supplier || !qty || !unitPrice) {
+    alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+    return;
+  }
+
+  const table = document.getElementById('transactionTable').querySelector('tbody');
+  const row = table.insertRow();
+  row.insertCell(0).textContent = date;
+  row.insertCell(1).textContent = group;
+  row.insertCell(2).textContent = category;
+  row.insertCell(3).textContent = sku;
+  row.insertCell(4).textContent = supplier;
+  row.insertCell(5).textContent = qty;
+  row.insertCell(6).textContent = unitPrice;
+  row.insertCell(7).textContent = total;
+
+  // เคลียร์ฟอร์ม
+  document.getElementById('date').value = '';
+  groupSelect.value = '';
+  categorySelect.innerHTML = '<option value="">-- เลือกสินค้า --</option>';
+  categorySelect.disabled = true;
+  skuInput.value = '';
+  document.getElementById('supplier').value = '';
+  qtyInput.value = '';
+  unitPriceInput.value = '';
+  totalInput.value = '';
+}
+</script>
+</body>
+</html>
